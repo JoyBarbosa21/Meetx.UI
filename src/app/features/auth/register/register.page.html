@@ -1,0 +1,71 @@
+<div class="register-root">
+  <div class="register-box">
+
+    <!-- Logo centralizada -->
+    <div class="logo">
+      <img src="assets/images/logo.png" alt="Meetx Logo" />
+    </div>
+
+    <!-- Título e subtítulo -->
+    <h1>Create Account</h1>
+    <p class="subtitle">Join MeetX today</p>
+
+    <!-- Formulário de registro -->
+    <form [formGroup]="form" (ngSubmit)="submit()">
+
+      <!-- Nome completo -->
+      <div class="field">
+        <input
+          type="text"
+          placeholder="Full Name"
+          formControlName="name"
+        />
+      </div>
+
+      <!-- Email -->
+      <div class="field">
+        <input
+          type="email"
+          placeholder="Email"
+          formControlName="email"
+        />
+      </div>
+
+      <!-- Senha -->
+      <div class="field">
+        <input
+          type="password"
+          placeholder="Password"
+          formControlName="password"
+        />
+      </div>
+
+      <!-- Confirmar senha -->
+      <div class="field">
+        <input
+          type="password"
+          placeholder="Confirm Password"
+          formControlName="confirmPassword"
+        />
+      </div>
+
+      <!-- Botão de envio -->
+      <button type="submit" [disabled]="isLoading()">
+        {{ isLoading() ? 'Creating…' : 'Sign Up' }}
+      </button>
+
+      <!-- Mensagem de erro -->
+      <span class="error" *ngIf="errorMessage()">
+        {{ errorMessage() }}
+      </span>
+
+    </form>
+
+    <!-- Link para login -->
+    <div class="login-call">
+      Already have an account? 
+      <a routerLink="/login">Sign in</a>
+    </div>
+
+  </div>
+</div>

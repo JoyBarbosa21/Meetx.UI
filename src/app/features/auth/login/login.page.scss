@@ -1,0 +1,140 @@
+/* RESET LOCAL */
+:host {
+  display: block;
+  height: 100vh;
+}
+
+.login-root {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: var(--color-background);
+}
+
+/* Caixa central */
+.login-box {
+  background-color: var(--color-card-bg);
+  padding: 2.5rem 2rem;
+  border-radius: 1rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  width: 360px;
+  text-align: center;
+}
+
+/* Logo */
+.logo {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--color-primary);
+}
+
+.logo img {
+  display: block;
+  width: 180px;
+  height: auto;
+  max-width: 80%;
+  margin: 0 auto 1rem;
+}
+
+/* Texto */
+h1 {
+  font-size: 2rem; 
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 0.5rem 0;
+}
+
+.subtitle {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--color-secondary);
+  margin: 2rem; 
+}
+
+/* Form */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.field input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-secondary);  // laranja suave para destaque
+  border-radius: 0.75rem;
+  background-color: var(--color-card-bg);   // fundo da caixa, não verde
+  color: var(--color-text);
+  font-size: 1rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+
+.field input:focus {
+  border-color: var(--color-primary);       // verde neon apenas no foco
+  box-shadow: 0 0 0 3px rgba(57,255,0,0.2);
+  outline: none;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0px 1000px var(--color-card-bg) inset !important;
+  -webkit-text-fill-color: var(--color-text) !important;
+  transition: background-color 5000s ease-in-out 0s; /* evita flash amarelo */
+}
+
+/* Botão */
+button {
+  width: 100%;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 0.5rem;
+  background-color: var(--color-primary);
+  color: var(--color-text);
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+button:disabled {
+  background-color: var(--color-secondary);
+  cursor: not-allowed;
+}
+
+button:hover:not(:disabled) {
+  background-color: var(--color-accent);
+  transform: translateY(-1px);
+}
+
+.error {
+  display: block;
+  margin-top: 1rem;
+  color: var(--color-error);
+  font-size: 0.875rem;
+}
+
+.register-call {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--color-text);
+
+  a {
+    color: var(--color-primary);      // verde neon MeetX
+    font-weight: 600;
+    text-decoration: none;
+    margin-left: 0.25rem;
+
+    &:hover {
+      text-decoration: underline;
+      color: var(--color-accent);     // laranja de destaque
+      cursor: pointer;
+    }
+  }
+}

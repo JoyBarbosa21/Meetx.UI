@@ -1,0 +1,81 @@
+<!-- TOP NAVBAR -->
+<nav class="topbar">
+  <div class="topbar-container">
+
+    <!-- Left (mobile timer / future slot) -->
+    <div class=" topbar-left mobile-only balance  ">
+      <span class="balance-value">{{ balanceMXC }}</span>
+      <span class="balance-unit">MXC</span>
+    </div>
+
+    <!-- Logo -->
+    <!-- Logo -->
+    <div class="topbar-logo">
+      <a routerLink="/feed">
+        <img
+        src="assets/images/logo.png"
+        alt="MeetX"
+        class="logo"/>
+      </a>
+    </div>
+
+
+    <!-- Right actions -->
+    <div class="topbar-actions">
+
+      <!-- Desktop timer -->
+      <div class="balance desktop-only">
+        <span class="balance-value">{{ balanceMXC }}</span>
+        <span class="balance-unit">MXC</span>
+      </div>
+
+      <!-- Search -->
+      <button class="icon-button" (click)="toggleSearch()">
+        🔍
+      </button>
+
+      <!-- User / Logout -->
+      <div class="user-menu" (click)="toggleUserMenu()">
+        <img
+          src="assets/images/user.png"
+          alt="User avatar"
+          class="avatar"
+        />
+        @if (userMenuOpen) {
+          <div class="dropdown">
+            <button class="dropdown-item" routerLink="/profile">
+              <span class="icon">👤</span>
+              <span>Profile</span>
+            </button>
+
+            <button class="dropdown-item">
+              <span class="icon">⚙️</span>
+              <span>Settings</span>
+            </button>
+
+            <div class="dropdown-divider"></div>
+
+            <button class="dropdown-item danger" (click)="logout()">
+              <span class="icon">⎋</span>
+              <span>Log out</span>
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- SEARCH BAR -->
+<div class="search-bar" [class.visible]="searchVisible">
+  <input
+    type="text"
+    placeholder="Search MeetX"
+    class="search-input"
+  />
+</div>
+
+<!-- MAIN CONTENT -->
+<main class="content">
+  <router-outlet></router-outlet>
+</main>

@@ -1,0 +1,32 @@
+<div class="profile-page">
+  <div class="profile-header">
+    <img class="avatar" [src]="profile().avatarUrl" />
+    <div class="name-row">
+      <h2>{{ profile().name }}</h2>
+      <button class="edit-icon-btn" aria-label="Editar perfil" (click)="editProfile()">
+        ✏️
+      </button>
+    </div>
+
+    <span class="username">@{{ profile().username }}</span>
+
+    @if (profile().bio) {
+      <p class="bio">{{ profile().bio }}</p>
+    }
+  </div>
+
+  <!-- MEDIA GRID -->
+  <div class="media-grid">
+    @for (media of profile().media; track media.id) {
+      <div class="media-item">
+        @if (media.type === 'image') {
+          <img [src]="media.url" loading="lazy" />
+        }
+
+        @if (media.type === 'video') {
+          <video [src]="media.url" controls></video>
+        }
+      </div>
+    }
+  </div>
+</div>

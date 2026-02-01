@@ -1,0 +1,124 @@
+.profile-page {
+  padding: 16px;
+  color: #fff;
+}
+
+/* HEADER */
+.profile-header {
+  text-align: center;
+  margin-bottom: 20px;
+
+  .avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #7c4dff;
+    margin-bottom: 12px;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 20px;
+  }
+
+  .username {
+    color: #aaa;
+    font-size: 14px;
+  }
+
+  .bio {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #ddd;
+  }
+
+  .name-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .name-row h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .edit-icon-btn {
+    background: transparent;
+    border: none;
+    padding: 6px;
+    cursor: pointer;
+
+    font-size: 1rem;
+    line-height: 1;
+
+    border-radius: 50%;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+
+  .edit-icon-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: scale(1.1);
+  }
+
+  .edit-icon-btn:active {
+    transform: scale(0.95);
+  }
+ 
+}
+
+/* MEDIA GRID */
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.media-item {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1; // 🔥 mantém tudo quadrado
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0b0b0b;
+}
+
+.media-item img,
+.media-item video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; // 🔥 resolve quebra no mobile
+  display: block;
+}
+
+.media-item video {
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .media-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .media-grid {
+    grid-template-columns: repeat(4, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .media-item {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+    &:hover {
+      transform: scale(1.03);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+  }
+}

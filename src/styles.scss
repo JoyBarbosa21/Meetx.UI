@@ -1,0 +1,65 @@
+:root {
+  /* Cores principais do MeetX */
+  --color-primary: #39FF00; /* verde da logo */
+  --color-secondary: #FFA500; /* laranja da logo */
+  --color-background: #000000; /* fundo preto */
+  --color-text: #FFFFFF; /* texto branco */
+
+  /* Extras (opcional) */
+  --color-accent: #FFD700; 
+  --color-card-bg: #1A1A1A;
+
+  /* Erros */
+  --color-error: #FF4C4C; /* vermelho de erro */
+
+  /* Base */
+  --bg-app: #0b0d10;
+  --bg-surface: #12151b;
+  --bg-elevated: #161a22;
+
+  /* Texto */
+  --text-primary: #e6e8eb;
+  --text-secondary: #9aa0aa;
+
+  /* Brand */
+  --brand-green: #39ff14;
+  --brand-orange: #f5a623;
+
+  /* UI */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.4);
+  --shadow-md: 0 8px 24px rgba(0,0,0,.45);
+
+  --transition: 0.2s ease;
+}
+
+
+/* RESET GLOBAL */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body, input, button, h1, p {
+  font-family: 'Inter', sans-serif; // ou 'Poppins', sans-serif
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; // ❗ remove scroll global
+  background: #020617; // mesma cor do app
+}
+
+/* Angular root */
+app-root {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

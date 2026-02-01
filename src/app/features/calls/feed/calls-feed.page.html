@@ -1,0 +1,43 @@
+<div class="tiktok-feed">
+  <section class="tiktok-card" *ngFor="let card of cardsList(); let i = index">
+    <div class="card-wrapper">
+      <div class="carousel-wrapper">
+        <button class="nav prev desktop-only" (click)="scrollPrev(i)">
+          ‹
+        </button>
+        <div class="image-carousel" (scroll)="onImageScroll($event, i)">
+          <div class="image" *ngFor="let img of card.images">
+            <img [src]="img" />
+          </div>
+        </div>
+        <button class="nav next desktop-only" (click)="scrollNext(i)">
+          ›
+        </button>
+      </div>
+      <div class="dots">
+        <span
+          *ngFor="let img of card.images; let idx = index"
+          [class.active]="currentImageIndex()[i] === idx"
+        ></span>
+      </div>
+      <div class="card-content">
+        <span class="status"
+              [class.online]="card.status === 'Online'"
+              [class.offline]="card.status === 'Offline'">
+          {{ card.status }}
+        </span>
+
+        <h3>{{ card.nome }}</h3>
+        <p>{{ card.description }}</p>
+        <div class="card-rate">
+          <span class="rate-value">{{ card.valorMXC }}</span>
+          <span class="rate-unit">MXC / min</span>
+        </div>
+        <button class="call-button"
+          [disabled]="card.status === 'Offline'">
+          Solicitar chamada
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
