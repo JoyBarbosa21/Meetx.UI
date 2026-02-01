@@ -3,7 +3,8 @@
     <img class="avatar" [src]="profile().avatarUrl" />
     <div class="name-row">
       <h2>{{ profile().name }}</h2>
-      <button class="edit-icon-btn" aria-label="Editar perfil" (click)="editProfile()">
+      <button class="edit-icon-btn" aria-label="Editar perfil" 
+      routerLink="/profile/edit">
         ✏️
       </button>
     </div>

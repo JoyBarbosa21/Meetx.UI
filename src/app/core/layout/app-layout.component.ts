@@ -1,5 +1,6 @@
-import { Component } from "@angular/core";
+import { Component, inject } from "@angular/core";
 import { RouterModule } from "@angular/router";
+import { AuthService } from "../auth/auth.service";
 
 @Component({
   selector: 'app-layout',
@@ -18,6 +19,8 @@ export class AppLayoutComponent {
 
   balanceMXC = 120;
 
+  private authService = inject(AuthService);
+
   toggleSearch(): void {
     this.searchVisible = !this.searchVisible;
   }
@@ -27,7 +30,6 @@ export class AppLayoutComponent {
   }
 
   logout(): void {
-    // TODO: integrar com AuthService
-    console.log('Logout');
+    this.authService.logout();
   }
 }

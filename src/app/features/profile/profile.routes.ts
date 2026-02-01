@@ -4,6 +4,13 @@ export const profileRoutes: Routes = [
   {
     path: '',
     loadComponent: () =>
-      import('./profile.page').then(m => m.ProfilePage)
+      import('./view/profile.page')
+        .then(m => m.ProfilePage)
+  },
+  {
+    path: 'edit',
+    loadComponent: () =>
+      import('./edit/edit-profile.page')
+        .then(m => m.EditProfilePage)
   }
 ];

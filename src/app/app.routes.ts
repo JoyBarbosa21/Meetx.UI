@@ -6,8 +6,8 @@ export const routes: Routes = [
     {
         path: 'login',
         loadChildren: () =>
-        import('./features/auth/auth.routes')
-            .then(m => m.authRoutes)
+            import('./features/auth/auth.routes')
+                .then(m => m.authRoutes)
     },
     {
         path: '',
@@ -17,16 +17,25 @@ export const routes: Routes = [
         {
             path: 'feed',
             loadChildren: () =>
-            import('./features/calls/calls.routes')
-                .then(m => m.callsRoutes)
+                import('./features/calls/calls.routes')
+                    .then(m => m.callsRoutes)
         },
         {
             path: 'profile',
-           loadChildren: () =>
-            import('./features/profile/profile.routes')
-            .then(m => m.profileRoutes)
+            loadChildren: () =>
+                import('./features/profile/profile.routes')
+                        .then(m => m.profileRoutes)
         },
-        { path: '', redirectTo: 'feed', pathMatch: 'full' }
-        ]
+        {
+            path: 'wallet',
+            loadChildren: () =>
+                import('./features/wallet/wallet.route')
+                        .then(m => m.walletRoutes)
+        },
+        { 
+            path: '', 
+            redirectTo: 'feed', 
+            pathMatch: 'full' 
+        }]
     }
 ];

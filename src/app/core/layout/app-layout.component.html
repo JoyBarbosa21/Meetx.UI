@@ -37,7 +37,7 @@
       <!-- User / Logout -->
       <div class="user-menu" (click)="toggleUserMenu()">
         <img
-          src="assets/images/user.png"
+          src="https://i.pravatar.cc/300"
           alt="User avatar"
           class="avatar"
         />
@@ -47,14 +47,15 @@
               <span class="icon">👤</span>
               <span>Profile</span>
             </button>
-
+            <button class="dropdown-item" routerLink="/wallet">
+              <span class="icon">💰</span>
+              <span>Wallet</span>
+            </button>
             <button class="dropdown-item">
               <span class="icon">⚙️</span>
               <span>Settings</span>
             </button>
-
             <div class="dropdown-divider"></div>
-
             <button class="dropdown-item danger" (click)="logout()">
               <span class="icon">⎋</span>
               <span>Log out</span>

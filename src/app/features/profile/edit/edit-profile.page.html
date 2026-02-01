@@ -1,0 +1,43 @@
+<div class="edit-profile-page">
+
+  <!-- HEADER -->
+  <div class="avatar-section">
+    <img class="avatar" [src]="profile().avatarUrl" />
+
+    <label class="change-avatar">
+      Alterar foto
+      <input type="file" accept="image/*" hidden (change)="onAvatarChange($event)" />
+    </label>
+  </div>
+
+  <!-- FORM -->
+  <div class="form">
+
+    <label>
+      Nome
+      <input type="text" [(ngModel)]="profile().name" />
+    </label>
+
+    <label>
+      Username
+      <input type="text" [(ngModel)]="profile().username" />
+    </label>
+
+    <label>
+      Bio
+      <textarea rows="3" [(ngModel)]="profile().bio"></textarea>
+    </label>
+
+  </div>
+
+  <!-- MEDIA (placeholder para próxima fase) -->
+  <div class="media-hint">
+    📸 Em breve você poderá adicionar fotos e vídeos
+  </div>
+
+  <!-- ACTION -->
+  <button class="save-btn" (click)="saveProfile()">
+    Salvar alterações
+  </button>
+
+</div>

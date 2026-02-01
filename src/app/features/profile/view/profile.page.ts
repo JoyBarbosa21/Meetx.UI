@@ -1,9 +1,11 @@
 import { Component, signal } from '@angular/core';
-import { UserProfile } from '../../core/models/profile.models';
+import { UserProfile } from '../../../core/models/profile.models';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-profile',
   standalone: true,
+  imports: [RouterModule],
   templateUrl: './profile.page.html',
   styleUrls: ['./profile.page.scss']
 })
@@ -29,9 +31,4 @@ export class ProfilePage {
       { id: '5', type: 'video', url: 'https://www.w3schools.com/html/mov_bbb.mp4' }
     ]
   });
-
-  editProfile() {
-    console.log('Editar perfil');
-    // no futuro: navega para /profile/edit
-  }
 }

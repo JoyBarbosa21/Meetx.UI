@@ -1,0 +1,149 @@
+.wallet-page {
+  min-height: calc(100vh - 64px);
+  padding: 32px 16px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+
+  background: var(--bg-app);
+}
+
+/* ===============================
+   Card base
+================================ */
+.wallet-card {
+  width: 100%;
+  max-width: 480px;
+
+  background: var(--bg-elevated);
+  border-radius: var(--radius-md);
+  padding: 24px;
+
+  box-shadow: var(--shadow-md);
+}
+
+/* ===============================
+   Saldo
+================================ */
+.balance-card {
+  text-align: center;
+
+  .label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .balance {
+    margin: 12px 0 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 6px;
+
+    .value {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .unit {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--brand-green);
+    }
+  }
+}
+
+/* ===============================
+   Botão principal
+================================ */
+.primary-btn {
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: none;
+
+  background: linear-gradient(
+    135deg,
+    var(--brand-green),
+    var(--brand-orange)
+  );
+
+  color: #000;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+
+  cursor: pointer;
+  transition: var(--transition);
+
+  box-shadow: 0 8px 24px rgba(57, 255, 20, 0.35);
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+/* ===============================
+   Extrato
+================================ */
+.history-card {
+  h3 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+  }
+
+  .tx {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+
+      .title {
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--text-primary);
+      }
+
+      .date {
+        font-size: 0.7rem;
+        color: var(--text-secondary);
+      }
+    }
+
+    .amount {
+      font-size: 0.85rem;
+      font-weight: 800;
+
+      &.credit {
+        color: var(--brand-green);
+      }
+
+      &.debit {
+        color: var(--color-error);
+      }
+    }
+  }
+}
